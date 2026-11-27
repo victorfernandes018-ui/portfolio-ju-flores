@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viajando com Ju Flores</title>
+<meta name="description" content="Ju Flores — Agente de Sonhos. Agência de viagens especialista em Orlando, Nova York e Washington D.C. Ingressos, hospedagem, cruzeiro Disney e seguro viagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eaf3f8;
+  --ink:#0b1440; --muted:#55607f; --line:#d9e4ef;
+  --accent:#071a8c; --accent-ink:#ffffff; --accent-soft:#e1eef6;
+  --gold:#2a8aa3;
+  --shadow:0 10px 30px -12px rgba(7,26,140,.3);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#050b2e; --surface:#0c1645; --surface-2:#0a1340;
+    --ink:#eef5fb; --muted:#9fb3cf; --line:#1c2a66;
+    --accent:#4caac1; --accent-ink:#04103a; --accent-soft:#12285c;
+    --gold:#7fc6d8; --shadow:0 10px 30px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#050b2e; --surface:#0c1645; --surface-2:#0a1340;
+    --ink:#eef5fb; --muted:#9fb3cf; --line:#1c2a66;
+    --accent:#4caac1; --accent-ink:#04103a; --accent-soft:#12285c;
+    --gold:#7fc6d8; --shadow:0 10px 30px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+section{padding:88px 0}
+.section-head{max-width:620px;margin-bottom:40px}
+.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:.4rem 0 .6rem}
+.section-head p{color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:1.15rem;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+.links{display:flex;gap:24px;font-size:.92rem}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+@media (max-width:760px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:var(--shadow)}
+.btn-ghost{border:1.5px solid var(--line);background:var(--surface)}
+.btn-sm{padding:9px 16px;font-size:.85rem}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding:72px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(76,170,193,.28),transparent 70%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lead{font-size:1.12rem;color:var(--muted);max-width:520px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+.tag{background:var(--surface);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:500}
+.tag b{color:var(--accent)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-visual{position:relative}
+.hero-visual .main{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:1/1}
+.hero-visual .main img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:-24px;bottom:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px 12px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.badge img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.badge strong{display:block;font-size:.95rem}
+.badge small{color:var(--muted);font-size:.8rem}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.badge{left:12px}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:56px}
+.stat{background:var(--surface);padding:22px 20px}
+.stat b{font-family:Fraunces,serif;font-size:2rem;display:block;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.88rem}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.icon{width:46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.icon svg{width:24px;height:24px}
+.card h3{font-size:1.15rem}
+.card p{color:var(--muted);font-size:.92rem;flex:1}
+.card a{font-size:.88rem;font-weight:600;color:var(--accent);text-decoration:none}
+
+/* destinos */
+.alt{background:var(--surface-2)}
+.dest{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dest-card{position:relative;border-radius:22px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;color:#fff;box-shadow:var(--shadow)}
+.dest-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dest-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,26,140,.85),rgba(7,26,140,.05) 60%)}
+.dest-card div{position:relative;z-index:1;padding:22px}
+.dest-card small{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.dest-card h3{font-size:1.6rem;margin-top:4px}
+.dest-card p{font-size:.9rem;opacity:.9;margin-top:6px}
+.more-dest{margin-top:18px;color:var(--muted);font-size:.95rem}
+@media (max-width:820px){.dest{grid-template-columns:1fr}}
+
+/* highlights */
+.hl{display:flex;gap:22px;flex-wrap:wrap;margin-top:44px}
+.hl figure{text-align:center;width:92px}
+.hl img{width:84px;height:84px;border-radius:50%;object-fit:cover;padding:3px;border:2px solid var(--accent);margin:0 auto 8px;background:var(--surface)}
+.hl figcaption{font-size:.8rem;color:var(--muted);line-height:1.3}
+
+/* timeline */
+.timeline{position:relative;display:grid;gap:18px}
+.tl-item{display:grid;grid-template-columns:140px 1fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tl-item img{width:140px;height:100%;min-height:150px;object-fit:cover}
+.tl-body{padding:20px 20px 20px 0}
+.tl-date{font-size:.8rem;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.tl-body h3{font-size:1.2rem;margin:4px 0 6px}
+.tl-body p{color:var(--muted);font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:.75rem;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+@media (max-width:600px){.tl-item{grid-template-columns:1fr}.tl-item img{width:100%;height:180px}.tl-body{padding:0 18px 20px}}
+
+/* quote */
+.quote{text-align:center;max-width:820px;margin:0 auto}
+.quote blockquote{font-family:Fraunces,serif;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.3;font-style:italic}
+.quote blockquote::before{content:"“";display:block;font-size:4rem;line-height:.6;color:var(--accent);margin-bottom:18px}
+.quote p{color:var(--muted);margin-top:22px}
+
+/* gallery */
+.gallery{columns:3 240px;column-gap:14px}
+.gallery a{display:block;margin-bottom:14px;break-inside:avoid;border-radius:18px;overflow:hidden;position:relative;background:var(--surface)}
+.gallery img{width:100%;transition:transform .4s}
+.gallery a:hover img{transform:scale(1.04)}
+.gallery span{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;color:#fff;font-size:.82rem;font-weight:500;background:linear-gradient(to top,rgba(7,26,140,.85),transparent)}
+
+/* partners */
+.partners{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.partners span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:.88rem;color:var(--muted)}
+
+/* contact */
+.contact{background:linear-gradient(160deg,#4caac1,#071a8c);color:#fff;border-radius:32px;padding:56px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.contact h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.contact p{opacity:.88;margin-top:12px}
+.contact-list{display:grid;gap:12px}
+.contact-list a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:transparent;border:1.5px solid rgba(255,255,255,.85);border-radius:32px;text-decoration:none;font-weight:600;transition:background .2s}
+.contact-list a:hover{background:rgba(255,255,255,.14)}
+.contact-list small{display:block;font-weight:400;opacity:.8;font-size:.82rem}
+.contact-list svg{width:24px;height:24px;flex:none}
+@media (max-width:800px){.contact{grid-template-columns:1fr;padding:40px 22px}}
+
+footer{padding:40px 0;color:var(--muted);font-size:.85rem;text-align:center}
+
+.float-wa{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:30}
+.float-wa svg{width:28px;height:28px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#topo">Viajando com <span>Ju Flores</span></a>
+    <div class="links">
+      <a href="#servicos">Serviços</a>
+      <a href="#destinos">Especialidades</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://wa.me/5519997668120" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Fale comigo</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Agência de viagens · Personal Travel</span>
+        <h1>Sua viagem dos sonhos com uma <em>Agente de Sonhos</em>.</h1>
+        <p class="lead">Ju Flores entende o sonho de viagem de cada passageiro e o transforma em realidade — com atendimento pessoal do primeiro ingresso ao último dia de viagem.</p>
+        <div class="tags">
+          <span class="tag"><b>●</b> Ingressos</span>
+          <span class="tag"><b>●</b> Hospedagem</span>
+          <span class="tag"><b>●</b> Cruzeiro Disney</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/5519997668120" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Planejar minha viagem</a>
+          <a class="btn btn-ghost" href="#destinos">Ver especialidades</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="main"><img src="img/p01.jpg" alt="Crachá Walt Disney World 'Agente de Sonhos' em frente a um balão em Disney Springs"></div>
+        <div class="badge">
+          <img src="img/perfil.jpg" alt="Ju Flores">
+          <div><strong>Ju Flores</strong><small>@viajandocomjuflores</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b>7.4 mil</b><span>seguidores no Instagram</span></div>
+      <div class="stat"><b>167</b><span>publicações</span></div>
+      <div class="stat"><b>3</b><span>destinos de especialidade</span></div>
+      <div class="stat"><b>2022</b><span>atendendo online desde</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Serviços</span>
+      <h2>Tudo o que sua viagem precisa, em um só lugar</h2>
+      <p>Viagens nacionais e internacionais, com cotação feita diretamente pelo WhatsApp.</p>
+    </div>
+    <div class="services">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></div>
+        <h3>Ingressos para parques</h3>
+        <p>Disney, Universal, SeaWorld e outras atrações e espetáculos em Orlando.</p>
+        <a href="https://wa.me/5519997668120" target="_blank" rel="noopener">Cotar ingressos →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 20V8l9-5 9 5v12"/><path d="M9 20v-6h6v6M3 20h18"/></svg></div>
+        <h3>Hotel e hospedagem</h3>
+        <p>Hotéis selecionados para cada perfil de viajante e de família.</p>
+        <a href="https://wa.me/5519997668120" target="_blank" rel="noopener">Cotar hospedagem →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Seguro viagem</h3>
+        <p>Proteção e tranquilidade para viajar sem preocupação.</p>
+        <a href="https://wa.me/5519997668120" target="_blank" rel="noopener">Cotar seguro →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M5 14 4 10h16l-1 4M8 10V6h8v4M12 3v3"/></svg></div>
+        <h3>Cruzeiro</h3>
+        <p>Cruzeiros Disney — Magic, Wonder, Dream, Fantasy e Wish — e outras companhias.</p>
+        <a href="https://wa.me/5519997668120" target="_blank" rel="noopener">Cotar cruzeiro →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3Z"/></svg></div>
+        <h3>Outros itens de viagem</h3>
+        <p>Tudo para viagens nacionais e internacionais — consulte outros destinos.</p>
+        <a href="https://wa.me/5519997668120" target="_blank" rel="noopener">Falar com a Ju →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="destinos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Especialidades</span>
+      <h2>Especialista em Orlando, Nova York e Washington D.C.</h2>
+      <p>Destinos que a Ju conhece de perto, com treinamentos oficiais e visitas técnicas.</p>
+    </div>
+    <div class="dest">
+      <article class="dest-card reveal">
+        <img src="img/p02.jpg" alt="Walt Disney World Resort">
+        <div><small>Flórida · EUA</small><h3>Orlando</h3><p>Parques Disney, Universal, SeaWorld e espetáculos como o Blue Man Group.</p></div>
+      </article>
+      <article class="dest-card reveal" style="background:linear-gradient(0deg,#071a8c,#4caac1)">
+        <div><small>Nova York · EUA</small><h3>Nova York</h3><p>A cidade que nunca dorme, com roteiro pensado para você.</p></div>
+      </article>
+      <article class="dest-card reveal">
+        <img src="img/p12.jpg" alt="Washington D.C.">
+        <div><small>Distrito de Colúmbia · EUA</small><h3>Washington D.C.</h3><p>Agente especialista: Mount Vernon, National Harbor e muito mais.</p></div>
+      </article>
+    </div>
+    <p class="more-dest reveal">Quer outro destino? Gramado, Serra Gaúcha, cruzeiros e muito mais — <a href="https://wa.me/5519997668120" target="_blank" rel="noopener">consulte</a>.</p>
+
+    <div class="hl reveal" aria-label="Destaques do Instagram">
+      <figure><img src="img/h1.jpg" alt=""><figcaption>Magic Kingdom</figcaption></figure>
+      <figure><img src="img/h2.jpg" alt=""><figcaption>Hollywood Studios</figcaption></figure>
+      <figure><img src="img/h3.jpg" alt=""><figcaption>Merlin</figcaption></figure>
+      <figure><img src="img/h4.jpg" alt=""><figcaption>Animal Kingdom</figcaption></figure>
+      <figure><img src="img/h5.jpg" alt=""><figcaption>SeaWorld Natal</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap quote reveal">
+    <blockquote>Ser Agente de Sonhos é entender o sonho de viagem de cada passageiro e transformar em realidade.</blockquote>
+    <p>Ver cada pessoa vivendo esse momento emociona — são memórias que ficam para sempre.</p>
+  </div>
+</section>
+
+<section class="alt" id="trajetoria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Trajetória</span>
+      <h2>Formação contínua e experiências no setor</h2>
+      <p>Treinamentos, FAM tours e eventos que mantêm o atendimento sempre atualizado.</p>
+    </div>
+    <div class="timeline">
+      <article class="tl-item reveal">
+        <img src="img/p03.jpg" alt="Evento Vender Orlando é Só Alegria 2026">
+        <div class="tl-body"><span class="tl-date">Maio 2026</span><h3>Evento “Vender Orlando é Só Alegria” 2026</h3><p>Participação no evento com Visit Orlando, United Parks e Universal Destinations.</p><div class="chips"><span class="chip">Visit Orlando</span><span class="chip">United Parks</span><span class="chip">Universal</span></div></div>
+      </article>
+      <article class="tl-item reveal">
+        <img src="img/p07.jpg" alt="FAM Tour Incomum Gramado">
+        <div class="tl-body"><span class="tl-date">Novembro 2025</span><h3>FAM Tour Incomum 2025 — Gramado e Canela</h3><p>Visitas técnicas e networking na Festuris, uma das maiores feiras de turismo da América Latina. Roteiro com Pé da Cascata do Caracol, Vinícola Jolimont, Hotel Mundo Criamigos e Hotel Laghetto.</p><div class="chips"><span class="chip">Festuris</span><span class="chip">Serra Gaúcha</span><span class="chip">Viagens Incomum</span></div></div>
+      </article>
+      <article class="tl-item reveal">
+        <img src="img/p08.jpg" alt="Papo de Aeroporto em Viracopos">
+        <div class="tl-body"><span class="tl-date">Outubro 2025</span><h3>Papo de Aeroporto — Viracopos</h3><p>Primeiro Papo de Aeroporto no Aeroporto Internacional de Viracopos, com bastidores da área restrita, Receita Federal, Azul Linhas Aéreas e batismo pela equipe de bombeiros.</p><div class="chips"><span class="chip">Viracopos</span><span class="chip">Azul</span></div></div>
+      </article>
+      <article class="tl-item reveal">
+        <img src="img/p10.jpg" alt="Treinamento Universal Orlando Resort">
+        <div class="tl-body"><span class="tl-date">Agosto 2025</span><h3>Treinamento Universal Orlando Resort</h3><p>Capacitação no roadshow “Vender Orlando é Só Alegria”.</p><div class="chips"><span class="chip">Universal Orlando</span></div></div>
+      </article>
+      <article class="tl-item reveal">
+        <img src="img/p12.jpg" alt="Washington D.C.">
+        <div class="tl-body"><span class="tl-date">Julho 2025</span><h3>Agente Especialista em Washington, D.C.</h3><p>Certificação junto ao Visit Washington DC Brasil, com foco em Mount Vernon e National Harbor.</p><div class="chips"><span class="chip">Visit Washington DC</span></div></div>
+      </article>
+      <article class="tl-item reveal">
+        <img src="img/p02.jpg" alt="AEP Walt Disney World">
+        <div class="tl-body"><span class="tl-date">Junho 2025</span><h3>AEP no Walt Disney World Resort</h3><p>Programa de experiência para agentes, com Disney Destinations LATAM e Suncoast USA — o título “Agente de Sonhos” no crachá.</p><div class="chips"><span class="chip">Disney Destinations</span><span class="chip">Suncoast USA</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Galeria</span>
+      <h2>Momentos do Instagram</h2>
+      <p>Viagens, passageiros e experiências. Clique para ver a publicação original.</p>
+    </div>
+    <div class="gallery">
+      <a href="https://www.instagram.com/viajandocomjuflores/p/DKpmr42Og2u/" target="_blank" rel="noopener"><img src="img/p01.jpg" alt="Agente de Sonhos" loading="lazy"><span>Agente de Sonhos</span></a>
+      <a href="https://www.instagram.com/viajandocomjuflores/reel/DUl1I39jmu0/" target="_blank" rel="noopener"><img src="img/p04.jpg" alt="Blue Man Group Orlando" loading="lazy"><span>Blue Man Group — Orlando</span></a>
+      <a href="https://www.instagram.com/viajandocomjuflores/p/DKkU_GkOgYH/" target="_blank" rel="noopener"><img src="img/p02.jpg" alt="AEP Walt Disney World" loading="lazy"><span>AEP Walt Disney World</span></a>
+      <a href="https://www.instagram.com/nataliafranca_ofc/p/DPOQ-hUjZtM/" target="_blank" rel="noopener"><img src="img/p09.jpg" alt="Passageiras realizando um sonho" loading="lazy"><span>3 mulheres · 3 histórias · 1 sonho</span></a>
+      <a href="https://www.instagram.com/viajandocomjuflores/p/DRewaHfjj3q/" target="_blank" rel="noopener"><img src="img/p06.jpg" alt="Gramado" loading="lazy"><span>Gramado e Canela</span></a>
+      <a href="https://www.instagram.com/viajandocomjuflores/reel/DM0xkSWONs2/" target="_blank" rel="noopener"><img src="img/p11.jpg" alt="Cruzeiro Disney" loading="lazy"><span>Magia em alto-mar — Cruzeiro Disney</span></a>
+      <a href="https://www.instagram.com/viajandocomjuflores/p/DRrrv-Ljg5Q/" target="_blank" rel="noopener"><img src="img/p05.jpg" alt="Qual o seu sonho?" loading="lazy"><span>Qual o seu sonho?</span></a>
+      <a href="https://www.instagram.com/viajandocomjuflores/p/DQIchUdjmiY/" target="_blank" rel="noopener"><img src="img/p08.jpg" alt="Papo de Aeroporto" loading="lazy"><span>Papo de Aeroporto</span></a>
+      <a href="https://www.instagram.com/viajandocomjuflores/p/DX6sXakDgsS/" target="_blank" rel="noopener"><img src="img/p03.jpg" alt="Vender Orlando é Só Alegria" loading="lazy"><span>Vender Orlando é Só Alegria</span></a>
+    </div>
+    <div style="text-align:center;margin-top:28px" class="reveal">
+      <a class="btn btn-ghost" href="https://www.instagram.com/viajandocomjuflores/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Ver mais no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+      <span class="eyebrow">Parceiros e experiências</span>
+      <h2>Quem faz parte da jornada</h2>
+    </div>
+    <div class="partners reveal">
+      <span>Disney Destinations LATAM</span><span>Suncoast USA</span><span>Visit Orlando</span><span>Universal Destinations</span><span>United Parks</span><span>Visit Washington DC</span><span>Viagens Incomum</span><span>Brocker Turismo</span><span>Laghetto Hotéis</span><span>Vinícola Jolimont</span><span>Mundo Criamigos</span><span>Universal Assistance</span><span>Papo de Aeroporto</span><span>Aeroporto de Viracopos</span>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <h2>Qual é o seu sonho de viagem?</h2>
+        <p>Conte para a Ju para onde você quer ir. Ela cuida de ingressos, hospedagem, cruzeiro, seguro e de tudo o mais que sua viagem precisar.</p>
+      </div>
+      <div class="contact-list">
+        <a href="https://wa.me/5519997668120" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><div>WhatsApp<small>(19) 99766-8120</small></div></a>
+        <a href="https://www.instagram.com/viajandocomjuflores/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><div>Instagram<small>@viajandocomjuflores</small></div></a>
+        <a href="https://linktr.ee/VIAJANDOCOMJUFLORES" target="_blank" rel="noopener"><svg><use href="#i-link"/></svg><div>Linktree<small>linktr.ee/VIAJANDOCOMJUFLORES</small></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Viajando com Ju Flores · Agência de viagens — Agente de Sonhos</div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5519997668120" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

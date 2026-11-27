@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viajando com Ju Flores</title>
+<meta name="description" content="Ju Flores — Agente de Sonhos. Especialista em Orlando, Nova York e Washington D.C. Ingressos, hospedagem, cruzeiro Disney e seguro viagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071a8c; --sky:#4caac1; --night:#030822; --night-2:#06103a;
+  --ink:#eef6fb; --muted:#a9bfd8; --line:rgba(255,255,255,.14);
+  --paper:#f3f7f8; --paper-ink:#0b1650; --amber:#ffd36b; --rose:#ff8fb1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.eyebrow{font:700 .74rem/1 "Space Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--sky)}
+section{position:relative;padding:120px 0}
+.head{max-width:680px;margin-bottom:56px}
+.head h2{font-size:clamp(2.1rem,5.4vw,3.8rem);margin:14px 0 14px}
+.head h2 em{font-style:italic;font-weight:400;background:linear-gradient(90deg,var(--sky),#b9ecf7,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+.head p{color:var(--muted);font-size:1.05rem}
+@keyframes shine{to{background-position:-200% 0}}
+
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,nav,footer{position:relative;z-index:1}
+main{overflow-x:clip}
+html{overflow-x:clip}
+
+#loader{position:fixed;inset:0;z-index:100;background:linear-gradient(0deg,var(--navy),var(--sky));display:grid;place-items:center;transition:opacity .9s,visibility .9s}
+#loader.out{opacity:0;visibility:hidden}
+#loader .ld{text-align:center;color:#fff}
+#loader .ld p{font:700 .8rem "Space Mono",monospace;letter-spacing:.25em;margin-top:22px}
+#loader svg{width:min(320px,80vw);height:80px;overflow:visible}
+#loader .trail{stroke-dasharray:4 8;animation:dash 1.4s linear infinite}
+#loader .pl{offset-path:path("M0 60 C80 60 120 10 200 20 S300 50 320 30");animation:fly 1.8s ease-in-out infinite}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes dash{to{stroke-dashoffset:-24}}
+
+.progress{position:fixed;top:0;left:0;right:0;height:22px;z-index:60;pointer-events:none}
+.progress .track{position:absolute;left:0;top:10px;height:2px;width:var(--p,0%);background:repeating-linear-gradient(90deg,var(--sky) 0 8px,transparent 8px 14px)}
+.progress .pp{position:absolute;top:1px;left:calc(var(--p,0%) - 10px);width:20px;height:20px;color:#fff;filter:drop-shadow(0 0 6px var(--sky))}
+
+nav{position:fixed;top:26px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(6,16,58,.55);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:calc(100% - 32px)}
+nav a{text-decoration:none;font-size:.86rem;padding:8px 14px;border-radius:999px;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav .cta{background:#fff;color:var(--navy);font-weight:600}
+nav .cta:hover{background:#fff;color:var(--navy)}
+@media (max-width:720px){nav .hide-m{display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:20px;height:20px}
+.btn-white{background:#fff;color:var(--navy);box-shadow:0 18px 40px -12px rgba(76,170,193,.8)}
+.btn-white:hover{transform:translateY(-3px)}
+.btn-line{border:1.5px solid rgba(255,255,255,.85);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;padding:0;overflow:hidden;display:grid;place-items:center;background:linear-gradient(0deg,var(--night) 0%,var(--navy) 38%,#2f7fb0 72%,var(--sky) 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30vh;background:linear-gradient(0deg,var(--night),transparent);z-index:3}
+.layer{position:absolute;inset:0;pointer-events:none;will-change:translate}
+.moon{position:absolute;top:13%;right:12%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#dff3fa 40%,#9fd3e3 70%);box-shadow:0 0 80px 30px rgba(223,243,250,.35)}
+.cloud{position:absolute;background:#fff;border-radius:999px;filter:blur(22px);opacity:.28;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.balloon{position:absolute;width:var(--w,90px)}
+.balloon svg{width:100%;height:auto;animation:bob var(--d,7s) ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(3,8,34,.45))}
+@media (max-width:640px){.hero .balloon{width:calc(var(--w,90px)*.5);opacity:.7}.hero .balloon[style*="left:6%"]{left:2%!important;top:12%!important}.hero .balloon[style*="right:8%"]{right:3%!important;top:70%!important}.hero .balloon[style*="left:20%"]{left:4%!important;top:80%!important}.moon{width:60px;height:60px;top:10%;right:5%}.final .balloon{width:calc(var(--w,90px)*.55);opacity:.6}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-22px) rotate(2deg)}}
+
+.hero-in{position:relative;z-index:4;text-align:center;padding:110px 16px 110px;max-width:980px}
+.portal{position:relative;width:190px;height:190px;margin:0 auto 34px}
+.portal img{position:absolute;inset:26px;width:138px;height:138px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 60px 10px rgba(185,236,247,.7)}
+.portal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.portal svg text{font:700 11.5px "Space Mono",monospace;letter-spacing:3.2px;fill:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(2.8rem,9vw,7rem);text-shadow:0 4px 30px rgba(3,8,34,.55),0 0 2px rgba(3,8,34,.3)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);filter:blur(8px);transition:all 1s cubic-bezier(.2,.8,.2,1)}
+.hero h1 em{font-style:italic;font-weight:400}
+.loaded .hero h1 .w{opacity:1;transform:none;filter:none}
+.hero .sub{max-width:600px;margin:26px auto 36px;font-size:1.12rem;color:#e3f2f8}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:5;font:700 .7rem "Space Mono",monospace;letter-spacing:.3em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px;white-space:nowrap}
+.scroll-hint i{width:1px;height:46px;background:linear-gradient(var(--sky),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-40px;position:relative;z-index:5}
+.stat{padding:26px 22px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.stat b{display:block;font:600 clamp(2rem,4.4vw,3rem)/1 Fraunces,serif;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.stat span{color:var(--muted);font-size:.88rem}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+.marquee{overflow:hidden;padding:26px 0;border-block:1px solid var(--line);background:rgba(7,26,140,.35);transform:rotate(-2.5deg) scale(1.05);margin:110px 0 0}
+.marquee .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font:400 clamp(1.8rem,4.5vw,3.2rem)/1 Fraunces,serif;font-style:italic;padding:0 26px;white-space:nowrap}
+.marquee span:nth-child(even){font-style:normal;color:var(--sky);font-size:1.6rem;align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marquee.rev{transform:rotate(1.5deg) scale(1.05);margin:0;background:transparent}
+.marquee.rev .tr{animation-direction:reverse;animation-duration:50s}
+.marquee.rev span{font:500 1rem "Space Mono",monospace;font-style:normal;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.marquee.rev span:nth-child(even){font-size:1rem;color:var(--sky)}
+
+/* BOARDING PASSES */
+.passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;perspective:1000px}
+.pass{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;position:relative;display:grid;grid-template-columns:1fr 92px;border-radius:20px;text-decoration:none;color:var(--paper-ink);background:var(--paper);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s,opacity 1s;box-shadow:0 30px 60px -25px rgba(0,0,0,.7)}
+.pass.reveal{transform:translateY(40px)}
+.pass.reveal.in{transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.pass:hover{box-shadow:0 40px 80px -25px rgba(76,170,193,.55)}
+.pass::after{content:"";position:absolute;inset:0;border-radius:20px;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.75),transparent 45%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s;pointer-events:none}
+.pass:hover::after{opacity:1}
+.pass .main{padding:22px 22px 20px;min-width:0}
+.pass .top{display:flex;justify-content:space-between;align-items:center;font:700 .66rem "Space Mono",monospace;letter-spacing:.16em;color:#4b5a8f}
+.pass .top b{color:var(--navy)}
+.pass .route{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font:700 1.6rem "Space Mono",monospace;color:var(--navy)}
+.pass .route i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--sky) 0 6px,transparent 6px 10px)}
+.pass .route svg{width:22px;height:22px;color:var(--sky);flex:none}
+.pass h3{font-size:1.35rem;margin:8px 0 6px}
+.pass p{font-size:.9rem;color:#46527e}
+.pass .meta{display:flex;gap:16px;margin-top:16px;font:400 .62rem "Space Mono",monospace;letter-spacing:.12em;color:#6e7aa3;text-transform:uppercase;flex-wrap:wrap}
+.pass .meta b{display:block;font-size:.8rem;color:var(--navy)}
+.pass .stub{border-left:2px dashed #b9c7d8;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;background:linear-gradient(0deg,var(--navy),var(--sky));border-radius:0 20px 20px 0;color:#fff}
+.pass .stub::before,.pass .stub::after{content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:var(--night)}
+.pass .stub::before{top:-11px}.pass .stub::after{bottom:-11px}
+.pass .stub small{writing-mode:vertical-rl;transform:rotate(180deg);font:700 .7rem "Space Mono",monospace;letter-spacing:.3em}
+.barcode{width:56px;height:46px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 8px,#fff 8px 11px,transparent 11px 13px)}
+@media (max-width:420px){.pass{grid-template-columns:1fr 70px}.barcode{width:44px}}
+
+/* DEPARTURES BOARD */
+.board{background:#02051a;border-radius:24px;padding:26px clamp(14px,3vw,34px) 30px;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 2px 30px rgba(0,0,0,.8),0 40px 80px -30px rgba(7,26,140,.8)}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;font:700 .8rem "Space Mono",monospace;letter-spacing:.2em;color:var(--amber);flex-wrap:wrap}
+.board-head .title{display:flex;align-items:center;gap:12px;font-size:1rem}
+.board-head .title svg{width:26px;height:26px}
+.board-head .clock{color:#fff;font-size:1.1rem}
+.brow{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(10px,2vw,30px);align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+.brow.lbl{font:400 .62rem "Space Mono",monospace;letter-spacing:.2em;color:#64709a;border-top:0;padding-top:0}
+.flaps{display:flex;gap:2px}
+.flap{width:clamp(13px,1.75vw,24px);height:clamp(21px,2.7vw,36px);display:grid;place-items:center;background:linear-gradient(#141c3f 50%,#0d1433 50%);border-radius:3px;font:700 clamp(.72rem,1.4vw,1.2rem) "Space Mono",monospace;color:#f4f6ff;position:relative}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#02051a}
+.flap.go{animation:flip .09s linear}
+@keyframes flip{50%{transform:scaleY(.2)}}
+.st-ok .flap{color:#7ff0c1}.st-board .flap{color:var(--amber)}.st-ask .flap{color:var(--rose)}
+.board-foot{margin-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.brow{grid-template-columns:auto 1fr;row-gap:6px}.brow .stt{grid-column:2}.brow.lbl{display:none}}
+
+/* POSTCARDS */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.postcard{perspective:1400px;height:440px;cursor:pointer;outline:none}
+.pc{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,1.4,.4,1)}
+.postcard:nth-child(1) .pc{rotate:-2deg}.postcard:nth-child(2) .pc{rotate:1.5deg}.postcard:nth-child(3) .pc{rotate:-1deg}
+@media (hover:hover){.postcard:hover .pc{transform:rotateY(180deg)}}
+.postcard.flipped .pc{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.8)}
+.front img{width:100%;height:100%;object-fit:cover}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,26,140,.9),rgba(7,26,140,0) 55%)}
+.front .ttl{position:absolute;left:22px;right:22px;bottom:22px;z-index:1}
+.front .ttl small{font:700 .7rem "Space Mono",monospace;letter-spacing:.2em;opacity:.85}
+.front .ttl h3{font-size:2.6rem;font-style:italic;font-weight:400}
+.front .greet{position:absolute;top:18px;left:20px;z-index:1;font:700 1.9rem Caveat,cursive;transform:rotate(-6deg);text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.front.ny{background:radial-gradient(circle at 72% 22%,#eaf8fc 0 7%,rgba(234,248,252,.25) 8%,transparent 16%),linear-gradient(0deg,var(--navy),var(--sky))}
+.ny-sky{position:absolute;inset:auto 0 0 0;width:100%;height:70%}
+.back{transform:rotateY(180deg);background:var(--paper);color:var(--paper-ink);padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.back .msg{font:500 1.35rem/1.25 Caveat,cursive;border-right:1.5px solid #c9d5e2;padding-right:14px;display:flex;flex-direction:column;justify-content:space-between}
+.back .msg b{font-size:1.6rem}
+.back .addr{display:flex;flex-direction:column;justify-content:space-between}
+.stampbox{align-self:flex-end;width:74px;height:90px;border:3px dotted #fff;outline:2px solid var(--navy);background:linear-gradient(0deg,var(--navy),var(--sky));display:grid;place-items:center;color:#fff;font:700 .62rem "Space Mono",monospace;text-align:center;transform:rotate(4deg)}
+.lines i{display:block;border-bottom:1.5px solid #c9d5e2;height:30px;font:500 1.15rem Caveat,cursive;font-style:normal;color:var(--navy)}
+.pm{position:absolute;top:28px;right:112px;width:86px;height:86px;border-radius:50%;border:2px solid rgba(7,26,140,.45);display:grid;place-items:center;font:700 .55rem "Space Mono",monospace;color:rgba(7,26,140,.6);text-align:center;transform:rotate(-14deg)}
+.flip-hint{text-align:center;color:var(--muted);margin-top:46px;font:600 1.4rem Caveat,cursive}
+
+.bubbles{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;margin-top:70px}
+.bubble{text-align:center;width:104px;animation:bob 6s ease-in-out infinite}
+.bubble:nth-child(2){animation-delay:-1.2s}.bubble:nth-child(3){animation-delay:-2.4s}.bubble:nth-child(4){animation-delay:-3.6s}.bubble:nth-child(5){animation-delay:-4.8s}
+.bubble div{width:96px;height:96px;border-radius:50%;padding:4px;margin:0 auto 10px;background:conic-gradient(from 0deg,var(--sky),#fff,var(--navy),var(--sky));animation:spin 8s linear infinite}
+.bubble img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--night);animation:spin 8s linear infinite reverse}
+.bubble span{font-size:.82rem;color:var(--muted)}
+
+/* QUOTE */
+.quote{padding:170px 0;text-align:center}
+.quote p.q{font:400 clamp(2rem,5.6vw,4.4rem)/1.12 Fraunces,serif;font-style:italic;max-width:1000px;margin:0 auto}
+.quote .wd{opacity:.14;transition:opacity .4s,color .4s,text-shadow .4s}
+.quote .wd.lit{opacity:1}
+.quote .wd.glow{color:#b9ecf7;text-shadow:0 0 30px rgba(76,170,193,.9)}
+.quote .sig{margin-top:40px;font:700 2.4rem Caveat,cursive;color:var(--sky)}
+
+/* PASSPORT */
+.passport{background:var(--paper);color:var(--paper-ink);border-radius:48px 48px 0 0;margin-top:40px;overflow:hidden}
+.passport::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 20% 30%,transparent 0 22px,rgba(7,26,140,.035) 22px 23px),repeating-radial-gradient(circle at 85% 75%,transparent 0 30px,rgba(76,170,193,.05) 30px 31px);pointer-events:none}
+.passport .eyebrow{color:#2a8aa3}
+.passport .head p{color:#4a5784}
+.passport .head h2 em{background-image:linear-gradient(90deg,var(--navy),var(--sky),var(--navy))}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.page{position:relative;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 40px -24px rgba(7,26,140,.45);border:1px solid #dde6ee}
+.page .ph{height:210px;border-radius:10px;overflow:hidden}
+.page .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.page:hover .ph img{transform:scale(1.06)}
+.page h3{font-size:1.3rem;margin:16px 0 6px;padding-right:20px}
+.page p{font-size:.92rem;color:#4a5784}
+.stamp{position:absolute;top:150px;right:14px;padding:8px 12px;border:3px double currentColor;border-radius:10px;font:700 .64rem/1.35 "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-align:center;background:rgba(255,255,255,.85);transform:rotate(var(--r,-8deg)) scale(2.4);opacity:0;transition:transform .5s cubic-bezier(.5,1.8,.5,1) .35s,opacity .2s .35s}
+.stamp.round{border-radius:50%;width:104px;height:104px;display:grid;place-items:center;padding:10px;top:140px}
+.stamp b{display:block;font-size:.95rem;letter-spacing:.06em}
+.in .stamp{transform:rotate(var(--r,-8deg)) scale(1);opacity:.95}
+.c1{color:#071a8c}.c2{color:#1f8aa6}.c3{color:#c0335d}.c4{color:#3b4bd1}
+
+/* POLAROIDS */
+.album{background:linear-gradient(var(--paper),var(--night) 220px)}
+.table{position:relative;height:760px}
+.pol{position:absolute;width:230px;background:#fff;padding:12px 12px 14px;border-radius:4px;box-shadow:0 25px 45px -18px rgba(0,0,0,.8);rotate:var(--r);transition:box-shadow .2s,rotate .3s,scale .3s;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.pol:hover{rotate:0deg;scale:1.04;z-index:99}
+.pol.drag{cursor:grabbing;rotate:0deg;scale:1.08;box-shadow:0 45px 70px -18px rgba(0,0,0,.9)}
+.pol img{width:100%;aspect-ratio:1/1;object-fit:cover;pointer-events:none;background:#ddd;-webkit-user-drag:none}
+.pol .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;color:#1d2550;font:700 1.25rem/1.1 Caveat,cursive}
+.pol .cap a{font:700 .6rem "Space Mono",monospace;text-decoration:none;color:#2a8aa3;white-space:nowrap}
+.tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(185,236,247,.7)}
+.drag-hint{text-align:center;font:600 1.4rem Caveat,cursive;margin-top:30px}
+@media (pointer:coarse),(max-width:900px){
+  .table{height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px}
+  .pol{position:relative;width:auto;left:auto!important;top:auto!important;cursor:default;padding:8px 8px 10px}
+  .pol .cap{font-size:1.02rem;flex-direction:column;align-items:flex-start;gap:2px}
+  .album .d{display:none}
+}
+
+/* FINAL */
+.final{min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,var(--sky) 0%,var(--navy) 40%,transparent 75%)}
+.final h2{font-size:clamp(2.6rem,9vw,7rem)}
+.final h2 em{font-style:italic;font-weight:400;color:#b9ecf7}
+.final p{color:#dbeaf3;max-width:560px;margin:24px auto 30px;font-size:1.1rem}
+.magnet{display:inline-block;padding:30px}
+.magnet .btn{font-size:1.15rem;padding:22px 38px;animation:pulse 2.4s ease-out infinite;transition:transform .25s ease-out}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55),0 18px 40px -12px rgba(76,170,193,.8)}100%{box-shadow:0 0 0 28px rgba(255,255,255,0),0 18px 40px -12px rgba(76,170,193,.8)}}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.links a{display:flex;align-items:center;gap:12px;padding:14px 22px;border:1.5px solid rgba(255,255,255,.85);border-radius:32px;text-decoration:none;font-weight:600;text-align:left;transition:background .2s}
+.links a:hover{background:rgba(255,255,255,.12)}
+.links small{display:block;font-weight:400;font-size:.78rem;opacity:.8}
+.links svg{width:22px;height:22px;flex:none}
+footer{padding:30px 16px 90px;text-align:center;color:var(--muted);font-size:.82rem}
+
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:55;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.float-wa svg{width:28px;height:28px}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.hero h1 .w{opacity:1!important;transform:none!important;filter:none!important}
+  .stamp{opacity:.95;transform:rotate(var(--r,-8deg))}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path fill="currentColor" transform="rotate(90 12 12)" d="M21.5 11.2 14 7.5V3.8a1.5 1.5 0 0 0-3 0v3.7L3.5 11.2a1 1 0 0 0-.5.9v.7a.5.5 0 0 0 .7.5L11 11.5v4.4l-2.2 1.6a.6.6 0 0 0-.3.5v.6a.4.4 0 0 0 .5.4l3-.9 3 .9a.4.4 0 0 0 .5-.4V18a.6.6 0 0 0-.3-.5L13 15.9v-4.4l7.3 1.8a.5.5 0 0 0 .7-.5v-.7a1 1 0 0 0-.5-.9Z"/></symbol>
+  <clipPath id="bc"><path d="M50 2C77 2 98 23 98 50c0 27-27 45-37 62H39C29 95 2 77 2 50 2 23 23 2 50 2Z"/></clipPath>
+  <symbol id="balloon" viewBox="0 0 100 150">
+    <g clip-path="url(#bc)">
+      <rect width="100" height="115" style="fill:var(--b1)"/>
+      <path d="M50 0C38 20 34 70 42 115H58C66 70 62 20 50 0Z" style="fill:var(--b2)"/>
+      <path d="M0 0h18C10 30 12 80 30 115H0Z" style="fill:var(--b2)"/>
+      <path d="M100 0H82C90 30 88 80 70 115H100Z" style="fill:var(--b2)"/>
+      <rect y="62" width="100" height="7" style="fill:var(--b3)"/>
+      <ellipse cx="34" cy="28" rx="10" ry="18" fill="#fff" opacity=".25"/>
+    </g>
+    <path d="M40 112 44 132M60 112 56 132" stroke="#3a2a1a" stroke-width="1.2"/>
+    <rect x="42" y="131" width="16" height="13" rx="2" fill="#8a5a2b"/>
+    <rect x="42" y="131" width="16" height="3" fill="#6b4220"/>
+  </symbol>
+</svg>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld">
+    <svg viewBox="0 0 320 80"><path class="trail" d="M0 60 C80 60 120 10 200 20 S300 50 320 30" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><g class="pl"><use href="#i-plane" x="-14" y="-14" width="28" height="28" style="color:#fff"/></g></svg>
+    <p>PREPARANDO SEU EMBARQUE ✦</p>
+  </div>
+</div>
+
+<canvas id="sky"></canvas>
+
+<div class="progress" aria-hidden="true"><div class="track"></div><svg class="pp"><use href="#i-plane"/></svg></div>
+
+<nav aria-label="Principal">
+  <a href="#topo" class="hide-m">Início</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#partidas" class="hide-m">Partidas</a>
+  <a href="#destinos">Destinos</a>
+  <a href="#passaporte" class="hide-m">Trajetória</a>
+  <a class="cta" href="https://wa.me/5519997668120" target="_blank" rel="noopener">Embarcar</a>
+</nav>
+
+<main>
+<header class="hero" id="topo">
+  <div class="layer" data-depth="0.4"><div class="moon"></div></div>
+  <div class="layer" data-depth="0.15">
+    <div class="cloud" style="top:18%;width:340px;height:70px;animation-duration:90s;animation-delay:-20s"></div>
+    <div class="cloud" style="top:56%;width:420px;height:90px;animation-duration:120s;animation-delay:-70s;opacity:.35"></div>
+    <div class="cloud" style="top:36%;width:220px;height:50px;animation-duration:70s;animation-delay:-40s"></div>
+  </div>
+  <div class="layer" data-depth="1" data-rise="0.6">
+    <div class="balloon" style="left:6%;top:20%;--w:110px;--d:8s"><svg viewBox="0 0 100 150" style="--b1:#fff;--b2:#4caac1;--b3:#071a8c"><use href="#balloon"/></svg></div>
+    <div class="balloon" style="right:8%;top:52%;--w:78px;--d:6.5s"><svg viewBox="0 0 100 150" style="--b1:#071a8c;--b2:#b9ecf7;--b3:#ffd36b"><use href="#balloon"/></svg></div>
+  </div>
+  <div class="layer" data-depth="0.5" data-rise="0.3">
+    <div class="balloon" style="left:20%;top:64%;--w:46px;--d:7s;opacity:.85"><svg viewBox="0 0 100 150" style="--b1:#ffd36b;--b2:#fff;--b3:#4caac1"><use href="#balloon"/></svg></div>
+    <div class="balloon" style="right:24%;top:14%;--w:38px;--d:9s;opacity:.75"><svg viewBox="0 0 100 150" style="--b1:#b9ecf7;--b2:#071a8c;--b3:#fff"><use href="#balloon"/></svg></div>
+    <div class="balloon" style="left:44%;top:8%;--w:28px;--d:10s;opacity:.6"><svg viewBox="0 0 100 150" style="--b1:#fff;--b2:#ff8fb1;--b3:#071a8c"><use href="#balloon"/></svg></div>
+  </div>
+
+  <div class="hero-in">
+    <div class="portal">
+      <svg viewBox="0 0 190 190" aria-hidden="true"><defs><path id="ring" d="M95 95m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"/></defs><text><textPath href="#ring">AGENTE DE SONHOS ✦ VIAJANDO COM JU FLORES ✦ </textPath></text></svg>
+      <img src="img/perfil.jpg" alt="Ju Flores">
+    </div>
+    <span class="eyebrow">Agência de viagens · Personal Travel</span>
+    <h1 style="margin-top:18px"><span class="w">Onde</span> <span class="w" style="transition-delay:.1s">os</span> <span class="w" style="transition-delay:.2s">sonhos</span><br><em><span class="w" style="transition-delay:.35s">ganham</span> <span class="w" style="transition-delay:.5s">passagem.</span></em></h1>
+    <p class="sub">Ju Flores é Agente de Sonhos: especialista em Orlando, Nova York e Washington D.C. Ingressos, hospedagem, cruzeiro Disney e tudo o que sua viagem precisar.</p>
+    <div class="ctas">
+      <a class="btn btn-white" href="https://wa.me/5519997668120" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Planejar minha viagem</a>
+      <a class="btn btn-line" href="#partidas">Ver próximas partidas</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">ROLE PARA DECOLAR<i></i></div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><b data-count="7432">0</b><span>seguidores no Instagram</span></div>
+    <div class="stat reveal d1"><b data-count="167">0</b><span>publicações</span></div>
+    <div class="stat reveal d2"><b data-count="3">0</b><span>destinos de especialidade</span></div>
+    <div class="stat reveal d3"><b>2022</b><span>realizando sonhos online desde</span></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="tr" id="mq1"></div></div>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">✦ Seus cartões de embarque</span>
+      <h2>Tudo para a viagem, <em>já emitido.</em></h2>
+      <p>Viagens nacionais e internacionais. Escolha seu cartão e fale com a Ju pelo WhatsApp.</p>
+    </div>
+    <div class="passes">
+      <a class="pass reveal" href="https://wa.me/5519997668120" target="_blank" rel="noopener">
+        <div class="main">
+          <div class="top"><span>CARTÃO DE EMBARQUE</span><b>JF 001</b></div>
+          <div class="route">VCP<i></i><svg><use href="#i-plane"/></svg><i></i>MCO</div>
+          <h3>Ingressos para parques</h3>
+          <p>Disney, Universal, SeaWorld e espetáculos em Orlando.</p>
+          <div class="meta"><span>Passageiro<b>Você</b></span><span>Classe<b>Mágica</b></span><span>Portão<b>WhatsApp</b></span></div>
+        </div>
+        <div class="stub"><small>JU FLORES</small><div class="barcode"></div></div>
+      </a>
+      <a class="pass reveal d1" href="https://wa.me/5519997668120" target="_blank" rel="noopener">
+        <div class="main">
+          <div class="top"><span>CARTÃO DE EMBARQUE</span><b>JF 002</b></div>
+          <div class="route">BR<i></i><svg><use href="#i-plane"/></svg><i></i>HTL</div>
+          <h3>Hotel e hospedagem</h3>
+          <p>Hotéis escolhidos para cada perfil de viajante e de família.</p>
+          <div class="meta"><span>Passageiro<b>Você</b></span><span>Check-in<b>Sonhos</b></span><span>Portão<b>WhatsApp</b></span></div>
+        </div>
+        <div class="stub"><small>JU FLORES</small><div class="barcode"></div></div>
+      </a>
+      <a class="pass reveal d2" href="https://wa.me/5519997668120" target="_blank" rel="noopener">
+        <div class="main">
+          <div class="top"><span>CARTÃO DE EMBARQUE</span><b>JF 003</b></div>
+          <div class="route">BR<i></i><svg><use href="#i-plane"/></svg><i></i>SEA</div>
+          <h3>Cruzeiro</h3>
+          <p>Cruzeiros Disney: Magic, Wonder, Dream, Fantasy e Wish.</p>
+          <div class="meta"><span>Passageiro<b>Você</b></span><span>Deck<b>Magia</b></span><span>Portão<b>WhatsApp</b></span></div>
+        </div>
+        <div class="stub"><small>JU FLORES</small><div class="barcode"></div></div>
+      </a>
+      <a class="pass reveal" href="https://wa.me/5519997668120" target="_blank" rel="noopener">
+        <div class="main">
+          <div class="top"><span>CARTÃO DE EMBARQUE</span><b>JF 004</b></div>
+          <div class="route">IDA<i></i><svg><use href="#i-plane"/></svg><i></i>VOLTA</div>
+          <h3>Seguro viagem</h3>
+          <p>Proteção e tranquilidade do embarque ao retorno.</p>
+          <div class="meta"><span>Passageiro<b>Você</b></span><span>Viagem<b>Tranquila</b></span><span>Portão<b>WhatsApp</b></span></div>
+        </div>
+        <div class="stub"><small>JU FLORES</small><div class="barcode"></div></div>
+      </a>
+      <a class="pass reveal d1" href="https://wa.me/5519997668120" target="_blank" rel="noopener">
+        <div class="main">
+          <div class="top"><span>CARTÃO DE EMBARQUE</span><b>JF 005</b></div>
+          <div class="route">BR<i></i><svg><use href="#i-plane"/></svg><i></i>???</div>
+          <h3>Outros itens de viagem</h3>
+          <p>Tudo para viagens nacionais e internacionais. Consulte outros destinos.</p>
+          <div class="meta"><span>Passageiro<b>Você</b></span><span>Destino<b>Seu sonho</b></span><span>Portão<b>WhatsApp</b></span></div>
+        </div>
+        <div class="stub"><small>JU FLORES</small><div class="barcode"></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="partidas" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">✦ Painel de partidas</span>
+      <h2>Próximos voos <em>rumo ao sonho.</em></h2>
+    </div>
+    <div class="board reveal" id="board">
+      <div class="board-head">
+        <span class="title"><svg><use href="#i-plane"/></svg>PARTIDAS · DEPARTURES</span>
+        <span class="clock" id="clock">--:--</span>
+      </div>
+      <div class="brow lbl"><span>VOO</span><span>DESTINO</span><span>SITUAÇÃO</span></div>
+      <div id="rows"></div>
+      <div class="board-foot">
+        <span>Não encontrou seu destino? A Ju consulta para você.</span>
+        <a class="btn btn-line" style="padding:11px 20px;font-size:.9rem" href="https://wa.me/5519997668120" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Consultar destino</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="destinos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">✦ Especialidades</span>
+      <h2>Cartões-postais de quem <em>conhece de perto.</em></h2>
+      <p>Especialista em Orlando, Nova York e Washington D.C., com treinamentos oficiais e visitas técnicas.</p>
+    </div>
+    <div class="cards">
+      <div class="postcard reveal" tabindex="0" aria-label="Cartão-postal de Orlando, toque para virar">
+        <div class="pc">
+          <div class="face front"><img src="img/p02.jpg" alt="Ju Flores no Walt Disney World Resort"><span class="greet">Saudações de</span><div class="ttl"><small>FLÓRIDA · EUA</small><h3>Orlando</h3></div></div>
+          <div class="face back">
+            <div class="msg"><span>Parques Disney, Universal, SeaWorld e o Blue Man Group de volta! A magia começa no ingresso certo.</span><b>— Ju ✦</b></div>
+            <div class="addr"><div class="stampbox">MCO<br>✦<br>USA</div><div class="lines"><i>Para: você</i><i>Destino: Orlando</i><i>Via: Agente de Sonhos</i></div></div>
+            <div class="pm">ORLANDO<br>FL · USA</div>
+          </div>
+        </div>
+      </div>
+      <div class="postcard reveal d1" tabindex="0" aria-label="Cartão-postal de Nova York, toque para virar">
+        <div class="pc">
+          <div class="face front ny">
+            <svg class="ny-sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#030822" opacity=".92" d="M0 300V210h30v-30h25v40h20v-70h12v-20h10v20h12v100h18v-60h30v-40h8V80l6-30 6 30v20h8v130h22v-90h34v110h20v-50h26v-40h20v70h22v-30h30v-60h14v-20h10v20h14v80h20v90Z"/><g fill="#ffd36b"><rect x="91" y="160" width="3" height="4"/><rect x="99" y="176" width="3" height="4"/><rect x="190" y="120" width="3" height="4"/><rect x="198" y="140" width="3" height="4"/><rect x="190" y="170" width="3" height="4"/><rect x="250" y="160" width="3" height="4"/><rect x="262" y="190" width="3" height="4"/><rect x="340" y="200" width="3" height="4"/><rect x="352" y="180" width="3" height="4"/></g></svg>
+            <span class="greet">Saudações de</span><div class="ttl"><small>NOVA YORK · EUA</small><h3>Nova York</h3></div>
+          </div>
+          <div class="face back">
+            <div class="msg"><span>A cidade que nunca dorme, com um roteiro feito sob medida para o seu sonho.</span><b>— Ju ✦</b></div>
+            <div class="addr"><div class="stampbox">NYC<br>✦<br>USA</div><div class="lines"><i>Para: você</i><i>Destino: Nova York</i><i>Via: Agente de Sonhos</i></div></div>
+            <div class="pm">NEW YORK<br>NY · USA</div>
+          </div>
+        </div>
+      </div>
+      <div class="postcard reveal d2" tabindex="0" aria-label="Cartão-postal de Washington, toque para virar">
+        <div class="pc">
+          <div class="face front"><img src="img/p12.jpg" alt="Washington D.C."><span class="greet">Saudações de</span><div class="ttl"><small>DISTRITO DE COLÚMBIA · EUA</small><h3>Washington</h3></div></div>
+          <div class="face back">
+            <div class="msg"><span>Agente Especialista em Washington, D.C.: Mount Vernon, National Harbor e muito mais.</span><b>— Ju ✦</b></div>
+            <div class="addr"><div class="stampbox">DC<br>✦<br>USA</div><div class="lines"><i>Para: você</i><i>Destino: Washington</i><i>Via: Agente de Sonhos</i></div></div>
+            <div class="pm">WASHINGTON<br>D.C. · USA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="flip-hint reveal">↻ vire os cartões-postais</p>
+
+    <div class="bubbles reveal" aria-label="Destaques do Instagram">
+      <div class="bubble"><div><img src="img/h1.jpg" alt=""></div><span>Magic Kingdom</span></div>
+      <div class="bubble"><div><img src="img/h2.jpg" alt=""></div><span>Hollywood Studios</span></div>
+      <div class="bubble"><div><img src="img/h3.jpg" alt=""></div><span>Merlin</span></div>
+      <div class="bubble"><div><img src="img/h4.jpg" alt=""></div><span>Animal Kingdom</span></div>
+      <div class="bubble"><div><img src="img/h5.jpg" alt=""></div><span>SeaWorld Natal</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <p class="q" id="q">Ser Agente de Sonhos é entender o sonho de viagem de cada passageiro e transformar em realidade.</p>
+    <div class="sig reveal">Ju Flores</div>
+  </div>
+</section>
+
+<section class="passport" id="passaporte">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">✦ Passaporte da Ju</span>
+      <h2>Cada carimbo, <em>uma formação.</em></h2>
+      <p>Treinamentos, FAM tours e eventos que mantêm o atendimento sempre atualizado.</p>
+    </div>
+    <div class="pages">
+      <article class="page reveal"><div class="ph"><img src="img/p03.jpg" alt="Evento Vender Orlando é Só Alegria 2026" loading="lazy"></div><span class="stamp c1" style="--r:-9deg">Orlando<b>MAI 2026</b>Visit Orlando</span><h3>“Vender Orlando é Só Alegria” 2026</h3><p>Evento com Visit Orlando, United Parks e Universal Destinations.</p></article>
+      <article class="page reveal d1"><div class="ph"><img src="img/p07.jpg" alt="FAM Tour Incomum em Gramado" loading="lazy"></div><span class="stamp round c3" style="--r:12deg"><span>Gramado<b>NOV 2025</b>Festuris</span></span><h3>FAM Tour Incomum: Gramado e Canela</h3><p>Visitas técnicas e networking na Festuris, com Cascata do Caracol, Vinícola Jolimont, Mundo Criamigos e Laghetto.</p></article>
+      <article class="page reveal d2"><div class="ph"><img src="img/p08.jpg" alt="Papo de Aeroporto em Viracopos" loading="lazy"></div><span class="stamp c2" style="--r:-4deg">Viracopos · VCP<b>OUT 2025</b>Área restrita</span><h3>Papo de Aeroporto em Viracopos</h3><p>Bastidores do aeroporto com Receita Federal, Azul Linhas Aéreas e batismo pela equipe de bombeiros.</p></article>
+      <article class="page reveal"><div class="ph"><img src="img/p10.jpg" alt="Treinamento Universal Orlando Resort" loading="lazy"></div><span class="stamp round c4" style="--r:-14deg"><span>Universal<b>AGO 2025</b>Treinamento</span></span><h3>Treinamento Universal Orlando Resort</h3><p>Capacitação no roadshow “Vender Orlando é Só Alegria”.</p></article>
+      <article class="page reveal d1"><div class="ph"><img src="img/p12.jpg" alt="Washington D.C." loading="lazy"></div><span class="stamp c1" style="--r:7deg">Washington D.C.<b>JUL 2025</b>Especialista</span><h3>Agente Especialista em Washington, D.C.</h3><p>Especialização com o Visit Washington DC Brasil: Mount Vernon e National Harbor.</p></article>
+      <article class="page reveal d2"><div class="ph"><img src="img/p01.jpg" alt="Crachá Agente de Sonhos do Walt Disney World" loading="lazy"></div><span class="stamp round c2" style="--r:-6deg"><span>Disney World<b>JUN 2025</b>AEP</span></span><h3>Vivência para agentes no Walt Disney World</h3><p>Com Disney Destinations LATAM e Suncoast USA. Foi lá que veio o crachá de “Agente de Sonhos”.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="album" style="padding-top:140px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">✦ Álbum de viagem</span>
+      <h2>Memórias que <em>ficam para sempre.</em></h2>
+      <p>Momentos do Instagram.<span class="d"> Arraste as fotos pela mesa.</span></p>
+    </div>
+    <div class="table" id="table">
+      <div class="pol" style="--r:-7deg;left:2%;top:20px"><span class="tape"></span><img src="img/p01.jpg" alt="Agente de Sonhos" loading="lazy"><div class="cap">Agente de Sonhos<a href="https://www.instagram.com/viajandocomjuflores/p/DKpmr42Og2u/" target="_blank" rel="noopener">ver ↗</a></div></div>
+      <div class="pol" style="--r:5deg;left:25%;top:70px"><span class="tape"></span><img src="img/p04.jpg" alt="Blue Man Group em Orlando" loading="lazy"><div class="cap">Blue Man Group<a href="https://www.instagram.com/viajandocomjuflores/reel/DUl1I39jmu0/" target="_blank" rel="noopener">ver ↗</a></div></div>
+      <div class="pol" style="--r:-3deg;left:49%;top:10px"><span class="tape"></span><img src="img/p09.jpg" alt="Três passageiras realizando um sonho" loading="lazy"><div class="cap">3 mulheres, 1 sonho<a href="https://www.instagram.com/nataliafranca_ofc/p/DPOQ-hUjZtM/" target="_blank" rel="noopener">ver ↗</a></div></div>
+      <div class="pol" style="--r:8deg;left:73%;top:50px"><span class="tape"></span><img src="img/p11.jpg" alt="Cruzeiro Disney" loading="lazy"><div class="cap">Magia em alto-mar<a href="https://www.instagram.com/viajandocomjuflores/reel/DM0xkSWONs2/" target="_blank" rel="noopener">ver ↗</a></div></div>
+      <div class="pol" style="--r:4deg;left:5%;top:400px"><span class="tape"></span><img src="img/p06.jpg" alt="Natal em Gramado" loading="lazy"><div class="cap">Natal em Gramado<a href="https://www.instagram.com/viajandocomjuflores/p/DRewaHfjj3q/" target="_blank" rel="noopener">ver ↗</a></div></div>
+      <div class="pol" style="--r:-6deg;left:29%;top:420px"><span class="tape"></span><img src="img/p05.jpg" alt="Qual o seu sonho?" loading="lazy"><div class="cap">Qual o seu sonho?<a href="https://www.instagram.com/viajandocomjuflores/p/DRrrv-Ljg5Q/" target="_blank" rel="noopener">ver ↗</a></div></div>
+      <div class="pol" style="--r:3deg;left:53%;top:385px"><span class="tape"></span><img src="img/p02.jpg" alt="Walt Disney World" loading="lazy"><div class="cap">Walt Disney World<a href="https://www.instagram.com/viajandocomjuflores/p/DKkU_GkOgYH/" target="_blank" rel="noopener">ver ↗</a></div></div>
+      <div class="pol" style="--r:-9deg;left:76%;top:410px"><span class="tape"></span><img src="img/p08.jpg" alt="Papo de Aeroporto" loading="lazy"><div class="cap">Papo de Aeroporto<a href="https://www.instagram.com/viajandocomjuflores/p/DQIchUdjmiY/" target="_blank" rel="noopener">ver ↗</a></div></div>
+    </div>
+    <p class="drag-hint reveal"><a href="https://www.instagram.com/viajandocomjuflores/" target="_blank" rel="noopener" style="color:var(--sky)">mais memórias no @viajandocomjuflores ↗</a></p>
+  </div>
+</section>
+
+<div class="marquee rev" aria-hidden="true"><div class="tr" id="mq2"></div></div>
+
+<section class="final" id="contato">
+  <div class="layer" data-depth="0.6">
+    <div class="balloon" style="left:6%;top:24%;--w:70px;--d:7s"><svg viewBox="0 0 100 150" style="--b1:#fff;--b2:#4caac1;--b3:#071a8c"><use href="#balloon"/></svg></div>
+    <div class="balloon" style="right:8%;top:14%;--w:96px;--d:9s"><svg viewBox="0 0 100 150" style="--b1:#071a8c;--b2:#fff;--b3:#ffd36b"><use href="#balloon"/></svg></div>
+  </div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <span class="eyebrow">✦ Última chamada</span>
+    <h2 style="margin-top:16px">Qual é o seu<br><em>sonho de viagem?</em></h2>
+    <p>Conte para a Ju para onde você quer ir. Ela cuida de ingressos, hospedagem, cruzeiro, seguro e de todo o resto.</p>
+    <div class="magnet" id="magnet"><a class="btn btn-white" href="https://wa.me/5519997668120" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Embarcar no WhatsApp</a></div>
+    <div class="links">
+      <a href="https://www.instagram.com/viajandocomjuflores/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Instagram<small>@viajandocomjuflores</small></span></a>
+      <a href="https://linktr.ee/VIAJANDOCOMJUFLORES" target="_blank" rel="noopener"><svg><use href="#i-link"/></svg><span>Linktree<small>linktr.ee/VIAJANDOCOMJUFLORES</small></span></a>
+      <a href="https://wa.me/5519997668120" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>WhatsApp<small>(19) 99766-8120</small></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="y"></span> Viajando com Ju Flores · Agência de viagens · Agente de Sonhos</footer>
+
+<a class="float-wa" href="https://wa.me/5519997668120" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+document.getElementById('y').textContent = new Date().getFullYear();
+
+/* loader */
+const start = performance.now();
+let loaderDone = false;
+function hideLoader(){
+  if (loaderDone) return; loaderDone = true;
+  const wait = reduce ? 0 : Math.max(0, 1300 - (performance.now() - start));
+  setTimeout(() => { document.getElementById('loader').classList.add('out'); document.body.classList.add('loaded'); }, wait);
+}
+if (document.readyState === 'complete') hideLoader(); else addEventListener('load', hideLoader);
+setTimeout(hideLoader, 3500);
+
+/* marquees */
+const fill = (id, items) => { const t = document.getElementById(id); const html = items.map(x => `<span>${x}</span><span>✦</span>`).join(''); t.innerHTML = html + html; };
+fill('mq1', ['Orlando','Nova York','Washington D.C.','Cruzeiro Disney','Gramado','Ingressos','Hospedagem','Seguro viagem']);
+fill('mq2', ['Disney Destinations LATAM','Suncoast USA','Visit Orlando','Universal Destinations','United Parks','Visit Washington DC','Viagens Incomum','Brocker Turismo','Laghetto Hotéis','Vinícola Jolimont','Mundo Criamigos','Universal Assistance','Papo de Aeroporto','Viracopos']);
+
+/* reveal + counters */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+}), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+function countUp(el){
+  const to = +el.dataset.count, dur = reduce ? 0 : 1800, t0 = performance.now();
+  const step = t => { const p = dur ? Math.min(1, (t - t0) / dur) : 1; el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('pt-BR'); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* stars + sparkle trail */
+const cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+let W, H, dpr, stars = [], sparks = [];
+function resize(){
+  dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  stars = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .2, s: Math.random() * 2 + .5, p: Math.random() * 6 }));
+}
+resize(); addEventListener('resize', resize);
+const colors = ['#ffffff', '#b9ecf7', '#4caac1', '#ffd36b'];
+if (fine && !reduce) addEventListener('pointermove', e => {
+  for (let i = 0; i < 2; i++) sparks.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * 1.6, vy: (Math.random() - .5) * 1.6 + .4, life: 1, r: Math.random() * 3 + 1.5, c: colors[Math.random() * 4 | 0] });
+});
+function star4(x, y, r){ ctx.beginPath(); ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r); ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.fill(); }
+function frame(t){
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fff';
+  for (const s of stars) { ctx.globalAlpha = reduce ? .6 : .25 + .75 * Math.abs(Math.sin(t / 1000 * s.s + s.p)); ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); }
+  for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.life -= .022; if (p.life <= 0) { sparks.splice(i, 1); continue; } ctx.globalAlpha = p.life; ctx.fillStyle = p.c; star4(p.x, p.y, p.r * p.life * 2); }
+  ctx.globalAlpha = 1;
+  if (!reduce) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* parallax layers + progress plane */
+const layers = [...document.querySelectorAll('.layer')];
+let mx = 0, my = 0;
+if (fine) addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - .5) * 40; my = (e.clientY / innerHeight - .5) * 30; });
+const prog = document.querySelector('.progress');
+function onFrame(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.setProperty('--p', (max > 0 ? scrollY / max * 100 : 0) + '%');
+  if (!reduce) for (const l of layers) {
+    const d = +l.dataset.depth || 0, rise = +l.dataset.rise || 0;
+    const top = l.parentElement.getBoundingClientRect().top;
+    l.style.translate = `${mx * d}px ${my * d + Math.min(0, top) * rise}px`;
+  }
+  requestAnimationFrame(onFrame);
+}
+requestAnimationFrame(onFrame);
+
+/* boarding pass tilt */
+if (fine && !reduce) document.querySelectorAll('.pass').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.setProperty('--ry', (x - .5) * 16 + 'deg'); c.style.setProperty('--rx', (.5 - y) * 12 + 'deg');
+    c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%');
+  });
+  c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+});
+
+/* postcards flip on tap / keyboard */
+document.querySelectorAll('.postcard').forEach(p => {
+  const t = () => p.classList.toggle('flipped');
+  p.addEventListener('click', () => { if (!matchMedia('(hover: hover)').matches) t(); });
+  p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+});
+
+/* departures board */
+const flights = [
+  ['JF1', 'ORLANDO', 'EMBARQUE IMEDIATO', 'st-board'],
+  ['JF2', 'NOVA YORK', 'NO HORARIO', 'st-ok'],
+  ['JF3', 'WASHINGTON DC', 'CONFIRMADO', 'st-ok'],
+  ['JF4', 'CRUZEIRO DISNEY', 'A BORDO', 'st-board'],
+  ['JF5', 'GRAMADO', 'NO HORARIO', 'st-ok'],
+  ['JF6', 'SEU DESTINO', 'CONSULTE A JU', 'st-ask'],
+];
+const rowsEl = document.getElementById('rows');
+const mk = (txt, len) => `<span class="flaps">${[...txt.padEnd(len)].map(c => `<span class="flap" data-c="${c}">&nbsp;</span>`).join('')}</span>`;
+rowsEl.innerHTML = flights.map(f => `<div class="brow"><span>${mk(f[0], 3)}</span><span>${mk(f[1], 15)}</span><span class="stt ${f[3]}">${mk(f[2], 17)}</span></div>`).join('');
+const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function runBoard(){
+  rowsEl.querySelectorAll('.flap').forEach((el, i) => {
+    const target = el.dataset.c, show = c => { el.textContent = c === ' ' ? ' ' : c; };
+    if (reduce) return show(target);
+    let n = 6 + (Math.random() * 14 | 0);
+    setTimeout(function tick(){
+      if (n-- <= 0) return show(target);
+      show(CH[Math.random() * CH.length | 0]); el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+      setTimeout(tick, 70);
+    }, (i % 35) * 18);
+  });
+}
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { runBoard(); o.disconnect(); if (!reduce) setInterval(runBoard, 14000); } }), { threshold: .3 }).observe(document.getElementById('board'));
+const clock = document.getElementById('clock');
+const tickClock = () => { clock.textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+tickClock(); setInterval(tickClock, 10000);
+
+/* quote words light up on scroll */
+const q = document.getElementById('q');
+q.innerHTML = q.textContent.split(' ').map(w => `<span class="wd${/sonho|Sonhos|realidade/.test(w) ? ' key' : ''}">${w}</span>`).join(' ');
+const words = [...q.querySelectorAll('.wd')];
+function lightQuote(){
+  const r = q.getBoundingClientRect(), vh = innerHeight;
+  const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+  words.forEach((w, i) => { const on = i / words.length < p * 1.1; w.classList.toggle('lit', on); w.classList.toggle('glow', on && w.classList.contains('key')); });
+}
+addEventListener('scroll', lightQuote, { passive: true }); lightQuote();
+
+/* draggable polaroids (desktop) */
+const table = document.getElementById('table');
+let z = 10;
+if (fine && innerWidth > 900) table.querySelectorAll('.pol').forEach(p => {
+  let ox, oy;
+  p.addEventListener('pointerdown', e => {
+    if (e.target.closest('a')) return;
+    p.setPointerCapture(e.pointerId); p.classList.add('drag'); p.style.zIndex = ++z;
+    ox = e.clientX - p.offsetLeft; oy = e.clientY - p.offsetTop;
+  });
+  p.addEventListener('pointermove', e => {
+    if (!p.classList.contains('drag')) return;
+    const x = Math.max(-40, Math.min(table.clientWidth - p.offsetWidth + 40, e.clientX - ox));
+    const y = Math.max(-20, Math.min(table.clientHeight - p.offsetHeight + 20, e.clientY - oy));
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+  });
+  const up = () => { if (!p.classList.contains('drag')) return; p.classList.remove('drag'); p.style.setProperty('--r', (Math.random() * 16 - 8).toFixed(1) + 'deg'); };
+  p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
+});
+
+/* magnetic CTA */
+const mg = document.getElementById('magnet'), mb = mg.querySelector('.btn');
+if (fine && !reduce) {
+  mg.addEventListener('pointermove', e => { const r = mg.getBoundingClientRect(); mb.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .35}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+  mg.addEventListener('pointerleave', () => { mb.style.transform = ''; });
+}
+})();
+</script>
+</body>
+</html>
